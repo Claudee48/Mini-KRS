@@ -14,7 +14,7 @@ const { Pool } = require("pg");
 const scrypt = promisify(crypto.scrypt);
 
 // Ubah nilai ini menjadi "1.1" saat praktik pembaruan versi (Bab 4).
-const VERSI = "1.0";
+const VERSI = "1.1";
 
 const PORT = process.env.PORT || 3000;
 const DB_HOST = process.env.DB_HOST || "db";
@@ -268,7 +268,7 @@ async function simpanKrs(nim, kodeList) {
     await client.query("COMMIT");
     return isi;
   } catch (err) {
-    await client.query("ROLLBACK").catch(() => {});
+    await client.query("ROLLBACK").catch(() => { });
     throw err;
   } finally {
     client.release();
@@ -342,8 +342,8 @@ async function layani(req, res) {
     return kirimTeks(
       res,
       `Layanan KRS Universitas C (versi ${VERSI})\n` +
-        `Dilayani oleh: ${os.hostname()}\n` +
-        `Basis data ${DB_HOST}: ${db}\n`
+      `Dilayani oleh: ${os.hostname()}\n` +
+      `Basis data ${DB_HOST}: ${db}\n`
     );
   }
 
