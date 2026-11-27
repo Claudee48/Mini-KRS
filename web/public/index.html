@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KRS Online · Universitas C</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M9 10h14M9 16h14M9 22h8' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Halaman masuk (tampil bila belum login) -->
+  <div class="login-wrap" id="view-login" hidden>
+    <form class="card login-card" id="form-login" autocomplete="on">
+      <div class="login-brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <strong>KRS Online</strong>
+          <small>Universitas C</small>
+        </div>
+      </div>
+      <h1 class="login-title">Masuk</h1>
+      <p class="muted small">Gunakan NIM dan kata sandi akun kampus Anda.</p>
+
+      <label class="field" for="login-nim">NIM</label>
+      <input id="login-nim" name="username" type="text" inputmode="numeric" maxlength="12" placeholder="contoh: 2201001" autocomplete="username" required>
+
+      <label class="field" for="login-sandi">Kata sandi</label>
+      <input id="login-sandi" name="password" type="password" maxlength="200" autocomplete="current-password" required>
+
+      <button class="btn" id="login-tombol" type="submit">Masuk</button>
+      <p class="notice" id="login-pesan" role="alert" aria-live="assertive"></p>
+
+      <p class="hint">Akun latihan: 2201001, 2201002, 2201003, atau 2201004 dengan kata sandi <code>latihan123</code>. Hanya untuk latihan modul.</p>
+    </form>
+  </div>
+
+  <div class="app" id="app" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <strong>KRS Online</strong>
+          <small>Universitas C</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Menu utama">
+        <a href="#isi-krs" data-view="isi-krs">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg>
+          <span>Isi KRS</span>
+        </a>
+        <a href="#jadwal" data-view="jadwal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span>Jadwal Saya</span>
+          <span class="count" id="nav-jumlah" hidden>0</span>
+        </a>
+        <a href="#status" data-view="status">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.25h.01M7 16.75h.01"/></svg>
+          <span>Status Layanan</span>
+        </a>
+      </nav>
+
+      <div class="side-foot">
+        <div class="user" id="user-box">
+          <span class="user-nama" id="user-nama"></span>
+          <small class="user-nim" id="user-nim"></small>
+          <button class="link-btn" id="keluar" type="button">Keluar</button>
+        </div>
+        <span class="pill" id="versi">versi …</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Isi KRS -->
+      <section class="view" id="view-isi-krs" aria-labelledby="h-isi-krs">
+        <header class="intro">
+          <h1 id="h-isi-krs" tabindex="-1">Isi KRS</h1>
+          <p>Pilih mata kuliah semester ini. Sistem memeriksa kuota, jadwal, dan batas SKS sebelum KRS dicetak.</p>
+        </header>
+
+        <div class="layout">
+          <section aria-labelledby="judul-matkul">
+            <div class="section-head">
+              <h2 id="judul-matkul">Mata kuliah tersedia</h2>
+              <span class="muted" id="jumlah-matkul"></span>
+            </div>
+            <div class="list" id="daftar"></div>
+          </section>
+
+          <aside class="side">
+            <div class="card" id="ringkasan">
+              <h2>KRS Anda</h2>
+
+              <div class="sks">
+                <div class="sks-row"><span>Total SKS</span><strong><span id="total-sks">0</span> / <span id="batas-sks">20</span></strong></div>
+                <div class="bar"><div class="bar-fill" id="bar"></div></div>
+              </div>
+
+              <ul class="picked" id="terpilih"></ul>
+              <p class="notice" id="pesan" role="status" aria-live="polite"></p>
+
+              <p class="who">Masuk sebagai <strong id="who"></strong></p>
+              <button class="btn" id="cetak" disabled>Cetak KRS</button>
+              <p class="notice" id="hasil" role="status" aria-live="polite"></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Jadwal Saya -->
+      <section class="view" id="view-jadwal" aria-labelledby="h-jadwal" hidden>
+        <header class="intro">
+          <h1 id="h-jadwal" tabindex="-1">Jadwal Saya</h1>
+          <p id="ket-jadwal">Jadwal mingguan dari mata kuliah yang Anda pilih.</p>
+        </header>
+        <div id="jadwal-kosong" class="empty-state" hidden>
+          <p>Belum ada mata kuliah dipilih.</p>
+          <a class="btn-link" href="#isi-krs">Pilih mata kuliah</a>
+        </div>
+        <div class="week-scroll" id="jadwal-wrap">
+          <div class="week" id="minggu" role="table" aria-label="Jadwal mingguan"></div>
+        </div>
+      </section>
+
+      <!-- Status Layanan -->
+      <section class="view" id="view-status" aria-labelledby="h-status" hidden>
+        <header class="intro">
+          <h1 id="h-status" tabindex="-1">Status Layanan</h1>
+          <p>Informasi tentang container yang sedang melayani halaman ini. Diperbarui otomatis setiap 10 detik.</p>
+        </header>
+
+        <div class="status-grid">
+          <div class="card">
+            <h2>Aplikasi web</h2>
+            <dl class="info">
+              <div><dt>Versi</dt><dd id="versi-status">…</dd></div>
+              <div><dt>Dilayani oleh (container)</dt><dd id="host">…</dd></div>
+              <div><dt>Node.js</dt><dd id="node">…</dd></div>
+              <div><dt>Waktu aktif</dt><dd id="aktif">…</dd></div>
+            </dl>
+          </div>
+
+          <div class="card">
+            <h2>Basis data</h2>
+            <dl class="info">
+              <div><dt>Status</dt><dd><span class="badge" id="db">…</span></dd></div>
+            </dl>
+            <p class="muted small" id="catatan-db"></p>
+          </div>
+
+          <div class="card wide">
+            <h2>Berkas KRS tersimpan</h2>
+            <ul class="files" id="berkas"></ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        Aplikasi contoh untuk modul Cloud Computing dengan Docker. Data mata kuliah hanya contoh.
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

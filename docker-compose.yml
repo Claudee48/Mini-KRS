@@ -1,0 +1,41 @@
+name: krs
+services:
+  web:
+    build: ./web
+    image: krs-web:1.0
+    ports:
+      - "8080:3000"
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_NAME: ${POSTGRES_DB}
+      SESSION_SECRET: ${SESSION_SECRET}
+    volumes:
+      - krs-berkas:/app/berkas
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:16-alpine
+    env_file: .env
+    volumes:
+      - krs-db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "krs", "-d", "krs"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://web:3000
+    depends_on:
+      - web
+    restart: unless-stopped
+volumes:
+  krs-db-data:
+  krs-berkas:

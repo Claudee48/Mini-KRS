@@ -1,0 +1,10 @@
+{
+  "name": "krs-web",
+  "version": "1.0.0",
+  "description": "Aplikasi web KRS contoh untuk modul Docker",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
