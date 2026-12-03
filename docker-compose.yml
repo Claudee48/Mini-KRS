@@ -2,7 +2,7 @@ name: krs
 services:
   web:
     build: ./web
-    image: krs-web:1.0
+    image: claude4848/krs-web:1.0
     ports:
       - "8080:3000"
     environment:
