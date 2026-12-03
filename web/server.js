@@ -14,7 +14,7 @@ const { Pool } = require("pg");
 const scrypt = promisify(crypto.scrypt);
 
 // Ubah nilai ini menjadi "1.1" saat praktik pembaruan versi (Bab 4).
-const VERSI = "1.1";
+const VERSI = "1.0";
 
 const PORT = process.env.PORT || 3000;
 const DB_HOST = process.env.DB_HOST || "db";
