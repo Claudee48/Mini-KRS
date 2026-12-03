@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KRS Online · Universitas C</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M9 10h14M9 16h14M9 22h8' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+  <title>KRS Online · by klp 2</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M9 10h14M9 16h14M9 22h8' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
   <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
   <!-- Halaman masuk (tampil bila belum login) -->
   <div class="login-wrap" id="view-login" hidden>
@@ -22,7 +25,8 @@
       <p class="muted small">Gunakan NIM dan kata sandi akun kampus Anda.</p>
 
       <label class="field" for="login-nim">NIM</label>
-      <input id="login-nim" name="username" type="text" inputmode="numeric" maxlength="12" placeholder="contoh: 2201001" autocomplete="username" required>
+      <input id="login-nim" name="username" type="text" inputmode="numeric" maxlength="12" placeholder="contoh: 2201001"
+        autocomplete="username" required>
 
       <label class="field" for="login-sandi">Kata sandi</label>
       <input id="login-sandi" name="password" type="password" maxlength="200" autocomplete="current-password" required>
@@ -30,7 +34,8 @@
       <button class="btn" id="login-tombol" type="submit">Masuk</button>
       <p class="notice" id="login-pesan" role="alert" aria-live="assertive"></p>
 
-      <p class="hint">Akun latihan: 2201001, 2201002, 2201003, atau 2201004 dengan kata sandi <code>latihan123</code>. Hanya untuk latihan modul.</p>
+      <p class="hint">Akun latihan: 2201001, 2201002, 2201003, atau 2201004 dengan kata sandi <code>latihan123</code>.
+        Hanya untuk latihan modul.</p>
     </form>
   </div>
 
@@ -46,16 +51,26 @@
 
       <nav class="nav" aria-label="Menu utama">
         <a href="#isi-krs" data-view="isi-krs">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6h11M9 12h11M9 18h11" />
+            <path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17" />
+          </svg>
           <span>Isi KRS</span>
         </a>
         <a href="#jadwal" data-view="jadwal">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="15" rx="2" />
+            <path d="M3.5 10h17M8 3v4M16 3v4" />
+          </svg>
           <span>Jadwal Saya</span>
           <span class="count" id="nav-jumlah" hidden>0</span>
         </a>
         <a href="#status" data-view="status">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.25h.01M7 16.75h.01"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="4" width="17" height="6.5" rx="1.5" />
+            <rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5" />
+            <path d="M7 7.25h.01M7 16.75h.01" />
+          </svg>
           <span>Status Layanan</span>
         </a>
       </nav>
@@ -92,8 +107,11 @@
               <h2>KRS Anda</h2>
 
               <div class="sks">
-                <div class="sks-row"><span>Total SKS</span><strong><span id="total-sks">0</span> / <span id="batas-sks">20</span></strong></div>
-                <div class="bar"><div class="bar-fill" id="bar"></div></div>
+                <div class="sks-row"><span>Total SKS</span><strong><span id="total-sks">0</span> / <span
+                      id="batas-sks">20</span></strong></div>
+                <div class="bar">
+                  <div class="bar-fill" id="bar"></div>
+                </div>
               </div>
 
               <ul class="picked" id="terpilih"></ul>
@@ -133,17 +151,32 @@
           <div class="card">
             <h2>Aplikasi web</h2>
             <dl class="info">
-              <div><dt>Versi</dt><dd id="versi-status">…</dd></div>
-              <div><dt>Dilayani oleh (container)</dt><dd id="host">…</dd></div>
-              <div><dt>Node.js</dt><dd id="node">…</dd></div>
-              <div><dt>Waktu aktif</dt><dd id="aktif">…</dd></div>
+              <div>
+                <dt>Versi</dt>
+                <dd id="versi-status">…</dd>
+              </div>
+              <div>
+                <dt>Dilayani oleh (container)</dt>
+                <dd id="host">…</dd>
+              </div>
+              <div>
+                <dt>Node.js</dt>
+                <dd id="node">…</dd>
+              </div>
+              <div>
+                <dt>Waktu aktif</dt>
+                <dd id="aktif">…</dd>
+              </div>
             </dl>
           </div>
 
           <div class="card">
             <h2>Basis data</h2>
             <dl class="info">
-              <div><dt>Status</dt><dd><span class="badge" id="db">…</span></dd></div>
+              <div>
+                <dt>Status</dt>
+                <dd><span class="badge" id="db">…</span></dd>
+              </div>
             </dl>
             <p class="muted small" id="catatan-db"></p>
           </div>
@@ -163,4 +196,5 @@
 
   <script src="/app.js"></script>
 </body>
+
 </html>
