@@ -7,8 +7,8 @@
   --primary: #2563eb;
   --primary-dark: #1d4ed8;
   --primary-soft: #eff6ff;
-  --nav-bg: #0f1f3d;
-  --nav-ink: #cbd5e1;
+  --nav-bg: #6d1230;
+  --nav-ink: #f3d9e0;
   --ok: #15803d;
   --ok-soft: #f0fdf4;
   --warn: #b45309;
@@ -42,9 +42,9 @@ body {
 
 .brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 22px; }
 .brand strong { display: block; font-size: 16px; line-height: 1.2; color: #fff; }
-.brand small { color: #94a3b8; font-size: 12px; }
+.brand small { color: #e8b4c2; font-size: 12px; }
 .logo {
-  width: 36px; height: 36px; border-radius: 10px; background: var(--primary);
+  width: 36px; height: 36px; border-radius: 10px; background: #a3274f;
   position: relative; flex: none;
 }
 .logo::before, .logo::after {
@@ -61,7 +61,7 @@ body {
   transition: background .15s, color .15s;
 }
 .nav a:hover { background: rgba(255, 255, 255, .07); color: #fff; }
-.nav a[aria-current="page"] { background: var(--primary); color: #fff; font-weight: 600; }
+.nav a[aria-current="page"] { background: #a3274f; color: #fff; font-weight: 600; }
 .nav svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .count {
   margin-left: auto; min-width: 22px; padding: 0 7px; text-align: center;
